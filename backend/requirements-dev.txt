@@ -1,0 +1,7 @@
+-r requirements.txt
+pytest==9.1.1
+pytest-asyncio==1.5.0
+websockets==17.4
+ruff>=0.8
+# optional: shared rate limits across several API instances (REDIS_URL)
+redis>=5.2

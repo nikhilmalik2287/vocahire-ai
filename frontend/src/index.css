@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 250 30% 98%;
+    --foreground: 252 30% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 252 30% 12%;
+    --primary: 262 83% 58%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 255 40% 95%;
+    --secondary-foreground: 262 40% 25%;
+    --muted: 252 25% 94%;
+    --muted-foreground: 252 10% 42%;
+    --accent: 262 70% 94%;
+    --accent-foreground: 262 60% 30%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 60% 38%;
+    --warning: 32 92% 48%;
+    --border: 252 20% 88%;
+    --input: 252 20% 86%;
+    --ring: 262 83% 58%;
+    --sidebar: 262 70% 50%;
+    --sidebar-foreground: 0 0% 100%;
+    --radius: 0.9rem;
+  }
+  .dark {
+    --background: 0 0% 3%;
+    --foreground: 250 20% 96%;
+    --card: 258 45% 9%;
+    --card-foreground: 250 20% 96%;
+    --primary: 262 83% 64%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 258 35% 16%;
+    --secondary-foreground: 250 20% 92%;
+    --muted: 258 30% 14%;
+    --muted-foreground: 252 14% 68%;
+    --accent: 262 45% 20%;
+    --accent-foreground: 262 90% 85%;
+    --destructive: 0 70% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --success: 152 55% 48%;
+    --warning: 32 92% 58%;
+    --border: 258 35% 22%;
+    --input: 258 35% 24%;
+    --ring: 262 83% 64%;
+    --sidebar: 262 72% 44%;
+    --sidebar-foreground: 0 0% 100%;
+  }
+  * { @apply border-border; }
+  body { @apply bg-background text-foreground antialiased; font-feature-settings: "cv11", "ss01"; }
+  :focus-visible { @apply outline-none ring-2 ring-ring ring-offset-2 ring-offset-background; }
+}
+
+@layer utilities {
+  .sidebar-gradient {
+    background: radial-gradient(120% 60% at 0% 100%, hsl(262 85% 62% / 0.55), transparent 60%),
+      linear-gradient(180deg, hsl(262 78% 52%), hsl(268 80% 38%));
+  }
+  .glow-card { box-shadow: 0 0 0 1px hsl(var(--border)), 0 10px 40px -20px hsl(var(--primary) / 0.45); }
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pulsering, .animate-bar, .animate-spin, .animate-pulse { animation: none !important; }
+  }
+}

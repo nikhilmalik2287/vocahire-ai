@@ -1,0 +1,39 @@
+# One-command local stack:  docker compose up --build   ->  http://localhost:8080
+services:
+  db:
+    image: pgvector/pgvector:pg16   # plain Postgres 16 + pgvector available for future semantic search
+    environment:
+      POSTGRES_USER: vocahire
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-vocahire}
+      POSTGRES_DB: vocahire
+    volumes: [pgdata:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U vocahire"]
+      interval: 5s
+      retries: 10
+
+  backend:
+    build: ./backend
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+asyncpg://vocahire:${POSTGRES_PASSWORD:-vocahire}@db:5432/vocahire
+      CORS_ORIGINS: http://localhost:8080
+    depends_on:
+      db: { condition: service_healthy }
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://localhost:8000/api/health')"]
+      interval: 10s
+      retries: 6
+
+  frontend:
+    build: ./frontend
+    ports: ["8080:80"]
+    depends_on: [backend]
+
+  # Optional: only needed when you run more than one backend instance.
+  redis:
+    image: redis:7-alpine
+    profiles: ["scale"]
+
+volumes:
+  pgdata:
